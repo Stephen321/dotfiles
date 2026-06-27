@@ -16,7 +16,7 @@ hl.monitor({
 	output = "",
 	mode = "preferred",
 	position = "auto",
-	scale = "1.",
+	scale = "1.25",
 })
 
 -------------------
@@ -289,6 +289,8 @@ hl.config({
 		disable_hyprland_logo = true, -- If true disables the random hyprland logo / anime girl background. :(
 		focus_on_activate = true,
 		on_focus_under_fullscreen = 2,
+	},
+	debug = {
 		vfr = true,
 	},
 })
@@ -308,7 +310,7 @@ hl.config({
 		follow_mouse = 1,
 		touchpad = {
 			natural_scroll = true,
-			["tap-to-click"] = true,
+			tap_to_click = true,
 			disable_while_typing = true,
 		},
 		sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
@@ -357,7 +359,7 @@ hl.bind(mainMod .. " + SHIFT + Tab", hl.dsp.window.bring_to_top())
 
 -- use alt-tab as the above is for floating only...this works for windows *AND* panes
 hl.bind(
-	"ALT + $key",
+	"ALT + " .. key,
 	hl.dsp.exec_cmd(
 		"hyprswitch gui --mod-key alt_l --key "
 			.. key
@@ -367,7 +369,7 @@ hl.bind(
 	)
 )
 hl.bind(
-	"ALT" .. reverse .. " + $key",
+	"ALT + " .. reverse .. " + " .. key,
 	hl.dsp.exec_cmd(
 		"hyprswitch gui --mod-key alt_l --key "
 			.. key
@@ -432,7 +434,7 @@ hl.bind(mainMod .. " + J", hl.dsp.focus({ direction = "down" }))
 for i = 1, 10 do
 	local key = i % 10 -- 10 maps to key 0
 	hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-	hl.bind(mainMod .. " + SHIFT" .. key, hl.dsp.window.move({ workspace = i, follow = false }))
+	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i, follow = false }))
 	hl.bind("ALT + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 

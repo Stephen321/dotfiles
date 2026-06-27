@@ -2,7 +2,7 @@
     "layer": "top", // Waybar at top layer
     "position": "top", // Waybar position (top|bottom|left|right)
     "height": 40,
-    "width": 1600, // 2560/1.6 - full screen width scaled by DPI scale set in hyprland.conf,
+    "width": 2048, // full screen width adjusted by scale (2560 / 1.25)
     "margin": "0 0 0 0",
     "spacing":0,
 
