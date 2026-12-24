@@ -1,5 +1,23 @@
 return {
-	"mrjones2014/smart-splits.nvim",
+	-- "mrjones2014/smart-splits.nvim",
+	"smart-splits-nvim/smart-splits.nvim",
+	version = "^3.0.0",
+	dependencies = {
+		{
+			-- NOTE: created when the v3 move began but user hasn't commited since? https://github.com/smart-splits-nvim/backend-wezterm
+			"smart-splits-nvim/backend-wezterm",
+			main = "smart-splits-backend-wezterm",
+			opts = {
+				--[[ backend-specific options go here ]]
+			},
+		},
+	},
+	opts = {
+		mux = { backend = "smart-splits-backend-wezterm" },
+		-- name/path of the wezterm binary; used only by :checkhealth's diagnostic version probe,
+		-- never on any hot path (see "How it works")
+		cli_path = "wezterm",
+	},
 	config = function()
 		require("smart-splits").setup()
 		-- recommended mappings
@@ -15,7 +33,8 @@ return {
 		vim.keymap.set("n", "<C-j>", require("smart-splits").move_cursor_down)
 		vim.keymap.set("n", "<C-k>", require("smart-splits").move_cursor_up)
 		vim.keymap.set("n", "<C-l>", require("smart-splits").move_cursor_right)
-		vim.keymap.set("n", "<C-w>w", require("smart-splits").move_cursor_previous)
+		-- TODO: check but this no longer exists in v3 and probably ust works?
+		-- vim.keymap.set("n", "<C-w>w", require("smart-splits").move_cursor_previous)
 		-- swapping buffers between windows
 		-- TODO: maybe swap this to something else
 		vim.keymap.set("n", "<leader><leader>h", require("smart-splits").swap_buf_left)

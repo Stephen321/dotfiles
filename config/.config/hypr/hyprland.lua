@@ -17,6 +17,7 @@ hl.monitor({
 	mode = "preferred",
 	position = "auto",
 	scale = "1.25",
+	-- scale = "1.6",
 })
 
 -------------------
@@ -687,7 +688,7 @@ hl.window_rule({
 
 hl.window_rule({
 	match = {
-		title = "^RuneLite)",
+		title = "^RuneLite.*$",
 	},
 	opacity = "1.0 override 1.0 override",
 	float = true,

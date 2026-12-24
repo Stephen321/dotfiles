@@ -190,7 +190,15 @@ end
 
 
 # completions
-zoxide init fish | source
-fzf --fish | source
-# NOTE: enable if you install https://github.com/jj-vcs/jj
-# jj util completion fish | source
+if type -q zoxide
+    zoxide init fish | source
+end
+if type -q fzf
+    fzf --fish | source
+end
+if type -q jj
+    jj util completion fish | source
+end
+if type -q docker
+    docker completion fish | source
+end

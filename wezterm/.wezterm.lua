@@ -1,6 +1,7 @@
 -- Pull in the wezterm API
 local wezterm = require("wezterm")
-local smart_splits = wezterm.plugin.require("https://github.com/mrjones2014/smart-splits.nvim")
+-- NOTE: changed in v3  --local smart_splits = wezterm.plugin.require("https://github.com/mrjones2014/smart-splits.nvim")
+local smart_splits = wezterm.plugin.require("https://github.com/smart-splits-nvim/backend-wezterm")
 
 -- This will hold the configuration.
 local config = wezterm.config_builder()
@@ -103,7 +104,37 @@ else
 end
 
 -- you can put the rest of your Wezterm config here
-smart_splits.apply_to_config(config)
+smart_splits.apply_to_config(config, {
+	-- the default config is shown here; omit the table entirely to use it as-is
+
+	-- directional keys, in order of: left, down, up, right
+	direction_keys = { "h", "j", "k", "l" },
+	-- move/resize can also be configured separately, e.g.:
+	--   direction_keys = {
+	--     move = { 'h', 'j', 'k', 'l' },
+	--     resize = { 'LeftArrow', 'DownArrow', 'UpArrow', 'RightArrow' },
+	--   },
+
+	modifiers = {
+		move = "CTRL", -- e.g. CTRL+h to move left
+		resize = "META", -- e.g. META+h to resize left
+	},
+
+	-- what happens when there's no WezTerm pane in that direction: both a *direct* keypress in a
+	-- pane not running Neovim, and a request from Neovim reporting it hit its own edge, resolve
+	-- through this same option — smart-splits.nvim's own `move.at_edge` config has no effect here:
+	--   'stop'  -- pass the keystroke through to the program in the pane (default)
+	--   'wrap'  -- activate the farthest pane in the opposite direction
+	--   'split' -- split the current pane in that direction
+	--   function(ctx) ... end -- decide yourself; see below
+	at_edge = "stop",
+
+	-- block navigation (both a direct keypress and a request from Neovim) while the current pane
+	-- is zoomed in
+	block_nav_on_zoom = false,
+
+	log_level = "info", -- 'error' | 'warn' | 'info'
+})
 
 -- and finally, return the configuration to wezterm
 return config

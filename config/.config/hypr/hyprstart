@@ -10,6 +10,7 @@ export XCURSOR_SIZE=24
 export EDITOR=/usr/bin/nvim
 
 #browser
+# TODO: this doesn't seem to work for Runelite opening in Wiki, it opens Chromium. Adding to .profile
 export BROWSER=librewolf
 #terminal
 export TERM=wezterm
